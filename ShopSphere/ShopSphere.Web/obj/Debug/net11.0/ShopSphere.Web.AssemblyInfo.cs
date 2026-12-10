@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShopSphere.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+252977b0870bab503c67fdc322a4046315ba7b6c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ShopSphere.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShopSphere.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

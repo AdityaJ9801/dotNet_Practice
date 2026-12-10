@@ -1,0 +1,26 @@
+# Build artifacts
+bin/
+obj/
+out/
+artifacts/
+
+# Visual Studio / VS Code / Rider
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+.idea/
+
+# Logs and temp files
+*.log
+*.tmp
+*.cache
+Thumbs.db
+.DS_Store
+
+# User secrets / local overrides
+appsettings.Local.json
+HOW_TO_ADD_SESSION.md
+PRACTICE_LOG.md
