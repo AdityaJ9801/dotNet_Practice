@@ -8,8 +8,6 @@ A structured workspace for learning **C#**, **.NET**, **Data Structures & Collec
 
 | Document | Purpose |
 | :--- | :--- |
-| [PRACTICE_LOG.md](./PRACTICE_LOG.md) | Track every practice session, topic, and file in one place |
-| [HOW_TO_ADD_SESSION.md](./HOW_TO_ADD_SESSION.md) | Step-by-step guide + templates to add a new practice session |
 | [Study_Materials/README.md](./Study_Materials/README.md) | Guide to the C# study PDFs |
 | [DotNet_Practice/README.md](./DotNet_Practice/README.md) | Index of all practice programs and how to run them |
 | [ShopSphere/README.md](./ShopSphere/README.md) | Setup and overview for the ASP.NET Core MVC project |
