@@ -1,0 +1,59 @@
+﻿@*
+  =====================================================================
+  FILE: Views/Orders/Index.cshtml
+  SHOWN BY: OrdersController.Index(status)   URL: /Orders  or  /Orders?status=Paid
+  WHAT THIS FILE DOES: the order list with filter buttons.
+  =====================================================================
+*@
+@model List<Order>
+@{
+    ViewData["Title"] = "Orders";
+
+    // as OrderStatus? = "treat it as a nullable status" (null if it isn't one).
+    var active = ViewBag.ActiveStatus as OrderStatus?;
+
+    // Enum.GetValues<OrderStatus>() = every value of the enum, in order:
+    // Pending, Paid, Shipped, Delivered, Cancelled. Used to draw the buttons.
+    var allStatuses = Enum.GetValues<OrderStatus>();
+}
+
+<div class="head">
+    <h1>Orders</h1>
+    <a class="btn" asp-action="Create">+ New order</a>
+</div>
+
+<div class="filters">
+    @* No asp-route-status -> no filter. *@
+    <a class="@(active is null ? "on" : "")" asp-action="Index">All</a>
+    @foreach (var s in allStatuses)
+    {
+        @* asp-route-status="Paid" -> /Orders?status=Paid
+           (status is not in the route template, so it becomes a QUERY STRING). *@
+        <a class="@(active == s ? "on" : "")" asp-action="Index" asp-route-status="@s">@s</a>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="empty">No orders here.</p>
+}
+else
+{
+    <table class="grid">
+        <thead>
+            <tr><th>#</th><th>Customer</th><th>Status</th><th class="r">Total</th><th>Placed</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@o.Id">#@o.Id</a></td>
+                    <td>@o.CustomerId</td>
+                    <td><partial name="_StatusBadge" model="o.Status" /></td>
+                    <td class="r">₹@o.Total.ToString("N2")</td>
+                    <td>@o.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

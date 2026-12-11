@@ -1,0 +1,60 @@
+﻿@*
+  =====================================================================
+  FILE: Views/Shared/_Layout.cshtml
+  LAYER: View
+  WHAT THIS FILE DOES:
+    The FRAME around every page: <head>, top menu, flash messages, footer.
+    Each page's own HTML is placed where @RenderBody() is written.
+    The _ at the start of the name = "not a page by itself, a helper file".
+  =====================================================================
+*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    @* ViewData["Title"] = a value each page sets at its top. ViewData is a
+       "dictionary" (name -> value) shared between a view and its layout. *@
+    <title>@ViewData["Title"] · Order Management (MVC)</title>
+
+    @* ~/ = the root of wwwroot.  asp-append-version = adds ?v=hash so the
+       browser downloads the file again when it changes. *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        @* asp-controller + asp-action = TAG HELPERS that build the URL for us.
+           If we ever change the route in Program.cs, the links still work. *@
+        <a class="brand" asp-controller="Home" asp-action="Index">Order Management <span>MVC</span></a>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Dashboard</a>
+            <a asp-controller="Products" asp-action="Index">Products</a>
+            <a asp-controller="Orders" asp-action="Index">Orders</a>
+            <a class="cta" asp-controller="Orders" asp-action="Create">+ New order</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        @* FLASH MESSAGES from TempData (set in a controller before a redirect).
+           @if ( ... ) { ... } = C# if, inside HTML.
+           is string msg = "if it is a string, call it msg" (PATTERN MATCHING). *@
+        @if (TempData["Success"] is string ok)
+        {
+            <div class="flash ok">@ok</div>
+        }
+        @if (TempData["Error"] is string err)
+        {
+            <div class="flash err">@err</div>
+        }
+
+        @* The page's own content goes HERE. *@
+        @RenderBody()
+    </main>
+
+    <footer class="foot">
+        @* DateTime.Now.Year = C# inside HTML: the current year. *@
+        Simple Monolith · ASP.NET Core MVC · @DateTime.Now.Year
+    </footer>
+</body>
+</html>

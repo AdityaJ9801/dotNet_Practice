@@ -1,0 +1,69 @@
+﻿@using OrderManagement.Web.ViewModels
+@*
+  =====================================================================
+  FILE: Views/Orders/Create.cshtml
+  SHOWN BY: OrdersController.Create()       URL: /Orders/Create
+  WHAT THIS FILE DOES:
+    The order form: a customer number + one quantity box per product.
+  =====================================================================
+*@
+@model CreateOrderViewModel
+@{
+    ViewData["Title"] = "New order";
+}
+
+<h1>Place an order</h1>
+<p class="lead">Type a quantity next to each product you want. Leave the rest at 0.</p>
+
+<form method="post" asp-action="Create" class="form wide">
+
+    @* General errors (no product chosen, not enough stock ...). *@
+    <div asp-validation-summary="ModelOnly" class="errors"></div>
+
+    <div class="field">
+        <label asp-for="CustomerId"></label>
+        <input asp-for="CustomerId" type="number" min="1" />
+        <span asp-validation-for="CustomerId" class="error"></span>
+    </div>
+
+    <table class="grid">
+        <thead>
+            <tr><th>Product</th><th class="r">Price</th><th class="r">In stock</th><th class="r">Quantity</th></tr>
+        </thead>
+        <tbody>
+            @*
+              A for loop with an INDEX (i), not foreach. Why?
+              asp-for="Lines[i].Quantity" must produce the names
+                Lines[0].Quantity, Lines[1].Quantity, ...
+              MODEL BINDING reads those [0], [1] numbers to rebuild the list.
+              With foreach there is no index, so the names would all clash.
+            *@
+            @for (var i = 0; i < Model.Lines.Count; i++)
+            {
+                <tr>
+                    <td>
+                        @Model.Lines[i].ProductName
+                        @* Hidden: posts the ProductId back with each quantity. *@
+                        <input type="hidden" asp-for="Lines[i].ProductId" />
+                    </td>
+                    <td class="r">₹@Model.Lines[i].Price.ToString("N2")</td>
+                    <td class="r @(Model.Lines[i].Stock < 10 ? "low" : "")">@Model.Lines[i].Stock</td>
+                    <td class="r">
+                        <input asp-for="Lines[i].Quantity" type="number" min="0" max="100" class="qty" />
+                        <span asp-validation-for="Lines[i].Quantity" class="error"></span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="buttons">
+        <button type="submit" class="btn">Place order</button>
+        <a asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@* COMPARE with the old API project: there, JavaScript (fetch) sent JSON to
+   /api/orders. Here there is NO JavaScript at all: the browser posts a
+   normal HTML form, and the controller answers with a new page.
+   That is classic server-side MVC. *@

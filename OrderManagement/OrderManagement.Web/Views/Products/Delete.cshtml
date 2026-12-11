@@ -1,0 +1,35 @@
+﻿@*
+  =====================================================================
+  FILE: Views/Products/Delete.cshtml
+  SHOWN BY: ProductsController.Delete(id)  [GET]   URL: /Products/Delete/3
+  WHAT THIS FILE DOES:
+    "Are you sure?" page. The real delete happens only when this form
+    is POSTed (ProductsController.DeleteConfirmed).
+  =====================================================================
+*@
+@model Product
+@{
+    ViewData["Title"] = "Delete product";
+
+    // ViewBag.UsedInOrders was set in the controller.
+    // ViewBag is DYNAMIC, so we cast it: (int) = "treat this as an int".
+    var used = (int)ViewBag.UsedInOrders;
+}
+
+<h1>Delete “@Model.Name”?</h1>
+
+<div class="card">
+    <p><b>Price:</b> ₹@Model.Price.ToString("N2")</p>
+    <p><b>Stock:</b> @Model.Stock</p>
+    @if (used > 0)
+    {
+        <p class="note">This product appears in @used order line(s). Those orders keep their own copy of the name and price, so they will still show correctly.</p>
+    }
+</div>
+
+@* method="post" + asp-action="Delete" -> POST /Products/Delete/3
+   which MVC sends to DeleteConfirmed because of [ActionName("Delete")]. *@
+<form method="post" asp-action="Delete" asp-route-id="@Model.Id" class="buttons">
+    <button type="submit" class="btn danger">Yes, delete</button>
+    <a asp-action="Index">No, go back</a>
+</form>

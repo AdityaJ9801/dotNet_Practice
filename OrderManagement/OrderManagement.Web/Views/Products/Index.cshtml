@@ -1,0 +1,33 @@
+﻿
+@model List<Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="head">
+    <h1>Products</h1>
+    @* asp-action only (no asp-controller) = same controller as this page. *@
+    <a class="btn" asp-action="Create">+ Add product</a>
+</div>
+
+<table class="grid">
+    <thead>
+        <tr><th>Name</th><th class="r">Price</th><th class="r">Stock</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td class="r">₹@p.Price.ToString("N2")</td>
+                @* Highlight products that are running out. *@
+                <td class="r @(p.Stock < 10 ? "low" : "")">@p.Stock</td>
+                <td class="actions">
+                    <a asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+                    <a class="danger" asp-action="Delete" asp-route-id="@p.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

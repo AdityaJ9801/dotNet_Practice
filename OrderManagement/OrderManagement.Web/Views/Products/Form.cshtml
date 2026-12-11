@@ -1,0 +1,44 @@
+﻿@model ProductFormViewModel
+@{
+    // Ternary: pick the title text based on IsNew.
+    ViewData["Title"] = Model.IsNew ? "Add product" : "Edit product";
+}
+<h1>@ViewData["Title"]</h1>
+<form method="post" asp-action="@(Model.IsNew ? "Create" : "Edit")" asp-route-id="@(Model.IsNew ? null : Model.Id)" class="form">
+
+    @* VALIDATION SUMMARY: lists general errors (key = string.Empty).
+       ModelOnly = only those, not the per-field ones (they show under each box). *@
+    <div asp-validation-summary="ModelOnly" class="errors"></div>
+
+    @* Hidden field: carries the Id back on POST, so Edit knows WHICH product. *@
+    <input type="hidden" asp-for="Id" />
+
+    <div class="field">
+        @* asp-for="Name" on a LABEL -> <label for="Name">Product name</label>
+           (the text comes from [Display(Name = "...")] in the ViewModel). *@
+        <label asp-for="Name"></label>
+        @* asp-for on an INPUT -> id="Name" name="Name" value="(current value)".
+           name="Name" is what MODEL BINDING matches to the property. *@
+        <input asp-for="Name" />
+        @* The error message for this one field, if its rule failed. *@
+        <span asp-validation-for="Name" class="error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Price"></label>
+        @* type="number" step="0.01" = allow paise (2 decimals). *@
+        <input asp-for="Price" type="number" step="0.01" min="1" />
+        <span asp-validation-for="Price" class="error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Stock"></label>
+        <input asp-for="Stock" type="number" min="0" />
+        <span asp-validation-for="Stock" class="error"></span>
+    </div>
+
+    <div class="buttons">
+        <button type="submit" class="btn">@(Model.IsNew ? "Add product" : "Save changes")</button>
+        <a asp-action="Index">Cancel</a>
+    </div>
+</form>

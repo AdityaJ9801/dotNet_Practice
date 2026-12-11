@@ -1,0 +1,381 @@
+/* =====================================================================
+   FILE: wwwroot/css/site.css
+   LAYER: View (look and feel only)
+   WHAT THIS FILE DOES:
+     The style of every page. Files in wwwroot/ are sent to the browser
+     as they are. Colours match the slides: violet, teal, amber.
+   ===================================================================== */
+
+:root {
+    --night: #17132B;
+    --paper: #F7F5FB;
+    --card: #FDFCFF;
+    --ink: #1B1533;
+    --body: #4A4560;
+    --muted: #7E7896;
+    --line: #E2DCF2;
+    --violet: #6D4AFF;
+    --violet-soft: #EEE9FF;
+    --teal: #0B7A6E;
+    --teal-soft: #E3F4F1;
+    --amber: #9A5B00;
+    --amber-soft: #FBF0DC;
+    --red: #A33A1F;
+    --red-soft: #FBE9E4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+a {
+    color: var(--violet);
+}
+
+h1 {
+    margin: 0 0 8px;
+}
+
+h2 {
+    margin-top: 32px;
+}
+
+.lead {
+    color: var(--body);
+    font-size: 18px;
+}
+
+code {
+    background: var(--violet-soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Top menu */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 32px;
+    background: var(--night);
+}
+
+    .topbar a {
+        color: #F4F1FF;
+        text-decoration: none;
+    }
+
+.brand {
+    font-weight: 700;
+    font-size: 20px;
+}
+
+    .brand span {
+        background: var(--violet);
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-size: 14px;
+        margin-left: 6px;
+    }
+
+.topbar nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+    .topbar nav a:hover {
+        color: #B9A8FF;
+    }
+
+.topbar .cta {
+    background: var(--teal);
+    padding: 6px 14px;
+    border-radius: 8px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.foot {
+    text-align: center;
+    color: var(--muted);
+    padding: 24px;
+    font-size: 14px;
+}
+
+/* Flash messages (TempData) */
+.flash {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+    .flash.ok {
+        background: var(--teal-soft);
+        color: var(--teal);
+    }
+
+    .flash.err {
+        background: var(--red-soft);
+        color: var(--red);
+    }
+
+/* Dashboard tiles */
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.tile {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+    .tile p {
+        margin: 0;
+        color: var(--body);
+    }
+
+    .tile .num {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--violet);
+    }
+
+    .tile.warn {
+        border-color: var(--amber);
+    }
+
+        .tile.warn .num {
+            color: var(--amber);
+        }
+
+/* Tables */
+.grid {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    margin: 16px 0;
+}
+
+    .grid th, .grid td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+    }
+
+    .grid th {
+        background: var(--night);
+        color: #F4F1FF;
+        font-size: 14px;
+    }
+
+    .grid .r {
+        text-align: right;
+    }
+
+    .grid .low {
+        color: var(--amber);
+        font-weight: 700;
+    }
+
+    .grid tfoot td {
+        border-bottom: none;
+    }
+
+.actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+    .actions a {
+        margin-left: 12px;
+    }
+
+a.danger {
+    color: var(--red);
+}
+
+.empty {
+    color: var(--muted);
+}
+
+/* Status badges (_StatusBadge partial) */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+    .badge.pending {
+        background: var(--amber-soft);
+        color: var(--amber);
+    }
+
+    .badge.paid {
+        background: var(--violet-soft);
+        color: var(--violet);
+    }
+
+    .badge.shipped {
+        background: #E4EEFF;
+        color: #2457C5;
+    }
+
+    .badge.delivered {
+        background: var(--teal-soft);
+        color: var(--teal);
+    }
+
+    .badge.cancelled {
+        background: var(--red-soft);
+        color: var(--red);
+    }
+
+/* Filter buttons */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+    .filters a {
+        padding: 6px 14px;
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--body);
+        background: var(--card);
+    }
+
+        .filters a.on {
+            border-color: var(--violet);
+            color: var(--violet);
+            font-weight: 700;
+        }
+
+/* Forms */
+.form {
+    max-width: 480px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+    .form.wide {
+        max-width: none;
+    }
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+    .field label {
+        font-weight: 600;
+    }
+
+input {
+    font: inherit;
+    padding: 8px 10px;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+}
+
+    input:focus {
+        outline: none;
+        border-color: var(--violet);
+    }
+
+    input.qty {
+        width: 90px;
+        text-align: right;
+    }
+
+.error {
+    color: var(--red);
+    font-size: 14px;
+}
+/* asp-validation-for adds the class "input-validation-error" to bad inputs */
+.input-validation-error {
+    border-color: var(--red);
+}
+
+.errors ul {
+    margin: 0 0 16px;
+    padding: 12px 12px 12px 32px;
+    background: var(--red-soft);
+    color: var(--red);
+    border-radius: 10px;
+}
+/* the summary div is empty (class validation-summary-valid) when there are no errors */
+.validation-summary-valid {
+    display: none;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--violet);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+    .btn.danger {
+        background: var(--red);
+    }
+
+.card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 8px 20px;
+    margin: 16px 0;
+}
+
+.note {
+    color: var(--amber);
+}

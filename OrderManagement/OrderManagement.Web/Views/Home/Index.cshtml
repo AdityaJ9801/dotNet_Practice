@@ -1,0 +1,77 @@
+﻿@using OrderManagement.Web.ViewModels
+@*
+  =====================================================================
+  FILE: Views/Home/Index.cshtml
+  LAYER: View
+  SHOWN BY: HomeController.Index()   URL: /
+  WHAT THIS FILE DOES:
+    The dashboard: 4 number tiles and the 5 newest orders.
+    A VIEW ONLY DISPLAYS data. It never talks to the database.
+  =====================================================================
+*@
+
+@* @model = "this view receives a DashboardViewModel".
+   Inside the view, Model (capital M) is that object. *@
+@model DashboardViewModel
+
+
+@{
+    // A C# block. This value is read by _Layout.cshtml for the <title>.
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+<p class="lead">One project. Controllers, Views and the database code all live together: a <b>Simple Monolith</b>.</p>
+
+<div class="tiles">
+    <div class="tile">
+        <p class="num">@Model.ProductCount</p>
+        <p>Products</p>
+    </div>
+    <div class="tile">
+        <p class="num">@Model.OrderCount</p>
+        <p>Orders</p>
+    </div>
+    <div class="tile">
+        @* :N2 = a FORMAT: thousands separators and 2 decimal places (1,234.50). *@
+        <p class="num">₹@Model.Revenue.ToString("N2")</p>
+        <p>Revenue (not cancelled)</p>
+    </div>
+    <div class="tile @(Model.LowStockCount > 0 ? "warn" : "")">
+        @* @( ... ) = an EXPLICIT expression: needed when the C# has spaces.
+           a ? b : c = the TERNARY operator: "if a then b else c". *@
+        <p class="num">@Model.LowStockCount</p>
+        <p>Low stock (under 10)</p>
+    </div>
+</div>
+
+<h2>Newest orders</h2>
+
+@* .Count == 0 -> the list is empty. *@
+@if (Model.RecentOrders.Count == 0)
+{
+    <p class="empty">No orders yet. <a asp-controller="Orders" asp-action="Create">Place the first one</a>.</p>
+}
+else
+{
+    <table class="grid">
+        <thead>
+            <tr><th>#</th><th>Customer</th><th>Status</th><th class="r">Total</th><th>Placed</th></tr>
+        </thead>
+        <tbody>
+            @* @foreach = C# loop inside HTML. One <tr> per order. *@
+            @foreach (var o in Model.RecentOrders)
+            {
+                <tr>
+                    @* asp-route-id = fills the {id} part: /Orders/Details/7 *@
+                    <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id">#@o.Id</a></td>
+                    <td>@o.CustomerId</td>
+                    <td><partial name="_StatusBadge" model="o.Status" /></td>
+                    <td class="r">₹@o.Total.ToString("N2")</td>
+                    @* ToLocalTime = convert from UTC to this computer's time zone. *@
+                    <td>@o.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

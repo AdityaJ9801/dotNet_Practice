@@ -1,0 +1,68 @@
+﻿@*
+  =====================================================================
+  FILE: Views/Orders/Details.cshtml
+  SHOWN BY: OrdersController.Details(id)    URL: /Orders/Details/7
+  WHAT THIS FILE DOES:
+    One order: its lines, its total, and buttons for the next status steps.
+  =====================================================================
+*@
+@model Order
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+
+    // The allowed next steps, worked out in the controller (NextSteps).
+    var next = (List<OrderStatus>)ViewBag.NextSteps;
+}
+
+<div class="head">
+    <h1>Order #@Model.Id</h1>
+    <partial name="_StatusBadge" model="Model.Status" />
+</div>
+
+<p class="lead">Customer @Model.CustomerId · placed @Model.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</p>
+
+<table class="grid">
+    <thead>
+        <tr><th>Product</th><th class="r">Unit price</th><th class="r">Qty</th><th class="r">Line total</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                @* ProductName and UnitPrice are the SNAPSHOT taken when the order was placed. *@
+                <td>@item.ProductName</td>
+                <td class="r">₹@item.UnitPrice.ToString("N2")</td>
+                <td class="r">@item.Quantity</td>
+                @* LineTotal = the calculated property in OrderItem (UnitPrice x Quantity). *@
+                <td class="r">₹@item.LineTotal.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr><td colspan="3" class="r"><b>Total</b></td><td class="r"><b>₹@Model.Total.ToString("N2")</b></td></tr>
+    </tfoot>
+</table>
+
+<h2>Change status</h2>
+
+@if (next.Count == 0)
+{
+    <p class="empty">This order is <b>@Model.Status</b>. That is a final step, so it can't change any more.</p>
+}
+else
+{
+    @* ONE form, several submit buttons. Each button sends its own
+       name="newStatus" value="..." -> UpdateStatus(int id, OrderStatus newStatus).
+       MVC turns the text "Paid" into OrderStatus.Paid for us. *@
+    <form method="post" asp-action="UpdateStatus" asp-route-id="@Model.Id" class="buttons">
+        @foreach (var s in next)
+        {
+            <button type="submit" name="newStatus" value="@s"
+                    class="btn @(s == OrderStatus.Cancelled ? "danger" : "")">
+                Mark as @s
+            </button>
+        }
+    </form>
+}
+
+<p><a asp-action="Index">← Back to all orders</a></p>

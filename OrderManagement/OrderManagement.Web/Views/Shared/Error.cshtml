@@ -1,0 +1,12 @@
+﻿@*
+  FILE: Views/Shared/Error.cshtml
+  Shown by HomeController.Error() when the app crashes in production.
+  Views in Shared/ can be used by ANY controller.
+*@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+<h1>Something went wrong</h1>
+<p class="lead">Please try again. If it keeps happening, tell the trainer this id:</p>
+<p><code>@Model.RequestId</code></p>
